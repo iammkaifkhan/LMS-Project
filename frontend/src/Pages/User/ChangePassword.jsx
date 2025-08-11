@@ -67,27 +67,33 @@ const ChangePassword = () => {
 
   return (
     <HomeLayout>
-      <div className="flex flex-col items-center justify-center min-h-[90vh] p-5">
-        <div className="bg-black/30 p-6 rounded-lg shadow-lg w-[22rem] text-white">
-          <h1 className="text-2xl font-semibold text-center mb-4">
+      <div className="flex flex-col items-center justify-center min-h-[90vh] px-4">
+        <div className="bg-black/30 p-6 rounded-lg shadow-lg w-full max-w-sm text-white">
+          <h1 className="text-xl sm:text-2xl font-semibold text-center mb-4">
             {formType === "change" ? "Change Password" : "Forgot Password"}
           </h1>
 
+          {/* Tabs */}
           <div className="flex justify-around mb-4">
             <button
-              className={`px-3 py-1 rounded ${formType === "change" ? "bg-yellow-600" : "bg-gray-700"}`}
+              className={`px-3 py-1 rounded text-sm sm:text-base ${
+                formType === "change" ? "bg-yellow-600" : "bg-gray-700"
+              }`}
               onClick={() => setFormType("change")}
             >
               Change
             </button>
             <button
-              className={`px-3 py-1 rounded ${formType === "forgot" ? "bg-yellow-600" : "bg-gray-700"}`}
+              className={`px-3 py-1 rounded text-sm sm:text-base ${
+                formType === "forgot" ? "bg-yellow-600" : "bg-gray-700"
+              }`}
               onClick={() => setFormType("forgot")}
             >
               Forgot
             </button>
           </div>
 
+          {/* Form */}
           <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
             {formType === "change" && (
               <>
@@ -97,7 +103,7 @@ const ChangePassword = () => {
                   placeholder="Old Password"
                   value={inputs.oldPassword}
                   onChange={handleChange}
-                  className="bg-transparent border px-2 py-1 rounded-sm"
+                  className="bg-transparent border px-2 py-1 rounded-sm text-sm sm:text-base"
                 />
                 <input
                   type="password"
@@ -105,7 +111,7 @@ const ChangePassword = () => {
                   placeholder="New Password"
                   value={inputs.newPassword}
                   onChange={handleChange}
-                  className="bg-transparent border px-2 py-1 rounded-sm"
+                  className="bg-transparent border px-2 py-1 rounded-sm text-sm sm:text-base"
                 />
               </>
             )}
@@ -117,13 +123,13 @@ const ChangePassword = () => {
                 placeholder="Enter your email"
                 value={inputs.email}
                 onChange={handleChange}
-                className="bg-transparent border px-2 py-1 rounded-sm"
+                className="bg-transparent border px-2 py-1 rounded-sm text-sm sm:text-base"
               />
             )}
 
             <button
               type="submit"
-              className="w-full bg-yellow-600 hover:bg-yellow-500 transition-all ease-in-out duration-300 rounded-sm py-2 font-semibold text-lg cursor-pointer"
+              className="w-full bg-yellow-600 hover:bg-yellow-500 transition-all ease-in-out duration-300 rounded-sm py-2 font-semibold text-sm sm:text-lg cursor-pointer"
             >
               Submit
             </button>
@@ -135,6 +141,7 @@ const ChangePassword = () => {
 };
 
 export default ChangePassword;
+
 
 
 

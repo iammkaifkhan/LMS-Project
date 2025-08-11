@@ -5,15 +5,13 @@ import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { toast } from "react-hot-toast";
 import { createAccount } from "../Redux/Slices/AuthSlice";
-import {isEmail, isValidPassword} from '../Helpers/regexMatcher'
+import { isEmail, isValidPassword } from '../Helpers/regexMatcher'
 
 const Signup = () => {
-
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
     const [previewImage, setPreviewImage] = useState("");
-
     const [signupData, setSignupData] = useState({
         fullName: "",
         email: "",
@@ -31,9 +29,7 @@ const Signup = () => {
 
     const getImage = (event) => {
         event.preventDefault();
-
         const uploadedImage = event.target.files[0];
-
         if (uploadedImage) {
             setSignupData({
                 ...signupData,
@@ -47,23 +43,20 @@ const Signup = () => {
         }
     }
 
-    const  createNewAccount = async(event) => {
+    const createNewAccount = async (event) => {
         event.preventDefault();
         if (!signupData.email || !signupData.password || !signupData.fullName || !signupData.avatar) {
             toast.error("Please fill all the details");
             return;
         }
-        //checking name field length
         if (signupData.fullName.length < 5) {
             toast.error("Name should be atleast of 5 characters");
             return;
         }
-        //checking email validation
         if (!isEmail(signupData.email)) {
             toast.error("Invalid email id");
             return;
         }
-        //checking password validation
         if (!isValidPassword(signupData.password)) {
             toast.error("Password should be 6-16 characters long with atleast a number and special character");
             return;
@@ -74,12 +67,11 @@ const Signup = () => {
         formData.append("password", signupData.password);
         formData.append("avatar", signupData.avatar);
 
-        //dispatch create account action
         const response = await dispatch(createAccount(formData));
-        if(response.payload.success) {
-                navigate("/");
+        if (response.payload.success) {
+            navigate("/");
         }
-        
+
         setSignupData({
             fullName: "",
             email: "",
@@ -89,16 +81,20 @@ const Signup = () => {
         setPreviewImage("");
     }
 
-
     return (
         <HomeLayout>
-            <div className=" flex items-center justify-center h-[100vh]">
-                <form noValidate onSubmit={createNewAccount} className="flex flex-col justify-center gap-3 rounded-lg p-4 text-white w-96 shadow-[0_0_10px_black] ">
-                    <h1 className="text-center text-2xl font-bold">Registration Page</h1>
+            <div className="flex items-center justify-center min-h-screen px-4">
+                <form
+                    noValidate
+                    onSubmit={createNewAccount}
+                    className="flex flex-col justify-center gap-3 rounded-lg p-4 text-white w-full max-w-md sm:max-w-lg shadow-[0_0_10px_black]"
+                >
+                    <h1 className="text-center text-xl sm:text-2xl font-bold">Registration Page</h1>
                     <label htmlFor="image_uploads" className="cursor-pointer">
                         {previewImage ? (
-                            <img className="w-24 h-24 rounded-full m-auto " src={previewImage} />) : (
-                            <BsPersonCircle className="w-24 h-24 rounded-full m-auto " />
+                            <img className="w-24 h-24 rounded-full m-auto" src={previewImage} />
+                        ) : (
+                            <BsPersonCircle className="w-24 h-24 rounded-full m-auto" />
                         )}
                     </label>
                     <input
@@ -110,7 +106,7 @@ const Signup = () => {
                         onChange={getImage}
                     />
 
-                    <div className="flex flex-col gap-1 ">
+                    <div className="flex flex-col gap-1">
                         <label htmlFor="fullName" className="font-semibold">Name</label>
                         <input
                             type="text"
@@ -118,12 +114,13 @@ const Signup = () => {
                             required
                             id="fullName"
                             placeholder="Enter your name..."
-                            className="bg-transparent px-2 py-1 border"
+                            className="bg-transparent px-2 py-2 border w-full"
                             onChange={handleUserInput}
-                            value={signupData.name}
+                            value={signupData.fullName}
                         />
                     </div>
-                    <div className="flex flex-col gap-1 ">
+
+                    <div className="flex flex-col gap-1">
                         <label htmlFor="email" className="font-semibold">Email</label>
                         <input
                             type="email"
@@ -131,12 +128,13 @@ const Signup = () => {
                             required
                             id="email"
                             placeholder="Enter your email..."
-                            className="bg-transparent px-2 py-1 border"
+                            className="bg-transparent px-2 py-2 border w-full"
                             onChange={handleUserInput}
                             value={signupData.email}
                         />
                     </div>
-                    <div className="flex flex-col gap-1 ">
+
+                    <div className="flex flex-col gap-1">
                         <label htmlFor="password" className="font-semibold">Password</label>
                         <input
                             type="password"
@@ -144,14 +142,24 @@ const Signup = () => {
                             required
                             id="password"
                             placeholder="Enter your password..."
-                            className="bg-transparent px-2 py-1 border"
+                            className="bg-transparent px-2 py-2 border w-full"
                             onChange={handleUserInput}
                             value={signupData.password}
                         />
                     </div>
-                    <button type="submit" className="mt-2 bg-yellow-600 hover:bg-yellow-500 transition-all ease-in-out duration-300 rounded-sm py-3 font-semibold text-lg cursor-pointer ">Create Account</button>
+
+                    <button
+                        type="submit"
+                        className="w-full bg-yellow-600 hover:bg-yellow-500 transition-all ease-in-out duration-300 rounded-sm py-3 font-semibold text-base sm:text-lg cursor-pointer"
+                    >
+                        Create Account
+                    </button>
+
                     <p className="text-center">
-                        Already have an account ? <Link to="/login" className="link text-accent cursor-pointer">Login</Link>
+                        Already have an account?{" "}
+                        <Link to="/login" className="link text-accent cursor-pointer">
+                            Login
+                        </Link>
                     </p>
                 </form>
             </div>
@@ -160,3 +168,4 @@ const Signup = () => {
 }
 
 export default Signup
+

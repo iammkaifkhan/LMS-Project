@@ -42,13 +42,13 @@ const Login = () => {
 
   return (
     <HomeLayout>
-      <div className="flex items-center justify-center h-[100vh]">
+      <div className="flex items-center justify-center min-h-screen px-4">
         <form
           noValidate
           onSubmit={onLogin}
-          className="flex flex-col justify-center gap-3 rounded-lg p-4 text-white w-96 shadow-[0_0_10px_black] "
+          className="flex flex-col justify-center gap-3 rounded-lg p-4 text-white w-full max-w-md sm:max-w-lg shadow-[0_0_10px_black]"
         >
-          <h1 className="text-center text-2xl font-bold">Login Page</h1>
+          <h1 className="text-center text-xl sm:text-2xl font-bold">Login Page</h1>
 
           <div className="flex flex-col gap-1">
             <label htmlFor="email" className="font-semibold">Email</label>
@@ -58,7 +58,7 @@ const Login = () => {
               required
               id="email"
               placeholder="Enter your email..."
-              className="bg-transparent px-2 py-1 border"
+              className="bg-transparent px-2 py-2 border w-full"
               onChange={handleUserInput}
               value={loginData.email}
             />
@@ -72,16 +72,16 @@ const Login = () => {
               required
               id="password"
               placeholder="Enter your password..."
-              className="bg-transparent px-2 py-1 border"
+              className="bg-transparent px-2 py-2 border w-full"
               onChange={handleUserInput}
               value={loginData.password}
             />
           </div>
 
-          <div className="flex justify-between items-center">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-2">
             <button
               type="submit"
-              className="mt-2 bg-yellow-600 hover:bg-yellow-500 transition-all ease-in-out duration-300 rounded-sm py-2 px-4 font-semibold text-lg cursor-pointer"
+              className="w-full sm:w-auto bg-yellow-600 hover:bg-yellow-500 transition-all ease-in-out duration-300 rounded-sm py-2 px-4 font-semibold text-base sm:text-lg cursor-pointer"
             >
               Login
             </button>
@@ -89,7 +89,7 @@ const Login = () => {
             <button
               type="button"
               onClick={() => navigate("/forgotpassword")}
-              className="mt-2 bg-gray-700 hover:bg-gray-600 transition-all ease-in-out duration-300 rounded-sm py-2 px-4 font-semibold text-sm cursor-pointer"
+              className="w-full sm:w-auto bg-gray-700 hover:bg-gray-600 transition-all ease-in-out duration-300 rounded-sm py-2 px-4 font-semibold text-sm cursor-pointer"
             >
               Forgot Password?
             </button>
@@ -108,6 +108,7 @@ const Login = () => {
 };
 
 export default Login;
+
 
 
 
